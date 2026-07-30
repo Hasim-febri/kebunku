@@ -1,11 +1,14 @@
 import { BrowserRouter } from 'react-router-dom'
 import { Toaster } from 'sonner'
-import AppRoutes from '@/routes'
+import { AppRoutes } from '@/routes'
+import { AppLayout } from '@/components/AppLayout'
 
-export default function App() {
+export function App() {
   return (
     <BrowserRouter>
-      <AppRoutes />
+      <AppLayout>
+        <AppRoutes />
+      </AppLayout>
       <Toaster richColors position="top-center" />
     </BrowserRouter>
   )

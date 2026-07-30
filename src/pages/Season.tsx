@@ -59,7 +59,11 @@ export function Season() {
       ) : (
         <div className="space-y-3 px-4 pb-4">
           {sorted.map((s) => (
-            <Card key={s.id} className="overflow-hidden">
+            <Card
+              key={s.id}
+              className="overflow-hidden cursor-pointer transition-shadow hover:shadow-md"
+              onClick={() => navigate(`/season/${s.id}/edit`)}
+            >
               <CardContent className="p-4">
                 <div className="flex items-start justify-between">
                   <div className="min-w-0 flex-1">
@@ -68,7 +72,10 @@ export function Season() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => setDeleteId(s.id)}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setDeleteId(s.id)
+                    }}
                     className="p-1 text-muted-foreground hover:text-foreground -mr-1 -mt-1"
                   >
                     <MoreVertical className="size-4" />

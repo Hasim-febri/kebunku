@@ -1,6 +1,8 @@
 import { Routes, Route } from 'react-router-dom'
 import { Home } from '@/pages/Home'
 import { Season } from '@/pages/Season'
+import { SeasonNew } from '@/pages/SeasonNew'
+import { SeasonEdit } from '@/pages/SeasonEdit'
 import { Activity } from '@/pages/Activity'
 import { Finance } from '@/pages/Finance'
 import { Harvest } from '@/pages/Harvest'
@@ -13,6 +15,8 @@ export function AppRoutes() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/season" element={<Season />} />
+      <Route path="/season/new" element={<SeasonNew />} />
+      <Route path="/season/:id/edit" element={<SeasonEdit />} />
       <Route path="/activity" element={<Activity />} />
       <Route path="/finance" element={<Finance />} />
       <Route path="/harvest" element={<Harvest />} />

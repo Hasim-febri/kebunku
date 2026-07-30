@@ -1,5 +1,18 @@
+import { z } from 'zod'
 import { useSeasonStore } from '@/stores/seasonStore'
 import type { Season } from '@/types/season'
+
+export const seasonFormSchema = z.object({
+  name: z.string().min(1, 'Season name is required'),
+  commodity: z.string().min(1, 'Commodity is required'),
+  plantingDate: z.string().min(1, 'Planting date is required'),
+  estimatedHarvest: z.string().min(1, 'Estimated harvest date is required'),
+  landArea: z.coerce.number().positive('Land area must be greater than zero'),
+  description: z.string().optional(),
+  status: z.enum(['upcoming', 'active', 'completed', 'cancelled']),
+})
+
+export type SeasonFormValues = z.infer<typeof seasonFormSchema>
 
 export function useSeasons() {
   const seasons = useSeasonStore((s) => s.seasons)
